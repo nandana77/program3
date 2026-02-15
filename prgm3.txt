@@ -1,0 +1,58 @@
+linkedlist using stack
+
+
+#include<stdio.h>
+#include<stdlib.h>
+struct Node{
+	int data;
+	struct Node *next;
+}
+struct Node *head=NULL;
+
+void push(int val)
+{
+struct Node *newnode=malloc(sizeof(struct Node));
+newnode->data=val;
+newnode->next=head;
+head=newnode;
+}
+void pop()
+{
+struct Node *temp;
+if(head==NULL)
+{
+printf("Stack is Empty");
+}
+else
+{
+printf("Popped elements = %d\n",head->data);
+temp=head;
+head=head->next;
+free(temp);
+}
+}
+void printlist()
+{
+struct Node *temp=head;
+while(temp!=NULL)
+{
+printf("%d->",temp->data);
+temp=temp->next;
+}
+printf("NULL\n");
+}
+int main()
+{
+push(10);
+push(20);
+push(30);
+printf("Linked List\n");
+printlist();
+printf("After the pop,the new linked list\n");
+printlist();
+pop();
+printf("After the pop\n");
+printlist();
+pop();
+return 0;
+}
